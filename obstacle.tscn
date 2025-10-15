@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=3 uid="uid://bbne1n3nuqrq4"]
+
+[ext_resource type="Script" uid="uid://cjaknyfid5ljj" path="res://obstacle.gd" id="1_vcivv"]
+[ext_resource type="Texture2D" uid="uid://q364f24ukadr" path="res://assets/block.png" id="2_tyhon"]
+[ext_resource type="Texture2D" uid="uid://mw8ailt1mq8i" path="res://assets/blockframe.png" id="3_fvdov"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2epm"]
+size = Vector2(46, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snuee"]
+size = Vector2(46, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pt3h"]
+size = Vector2(46, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdobg"]
+size = Vector2(46, 132.00003)
+
+[node name="Obstacle" type="Node2D"]
+script = ExtResource("1_vcivv")
+
+[node name="FirstObstacle" type="Area2D" parent="."]
+
+[node name="First" type="Sprite2D" parent="FirstObstacle"]
+position = Vector2(0, 86.99999)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_tyhon")
+
+[node name="FirstFrame" type="Sprite2D" parent="FirstObstacle"]
+position = Vector2(0, 86.99999)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_fvdov")
+
+[node name="CollisionFirst" type="CollisionShape2D" parent="FirstObstacle"]
+position = Vector2(0, 69.5)
+shape = SubResource("RectangleShape2D_c2epm")
+
+[node name="SecondObstacle" type="Area2D" parent="."]
+
+[node name="Second" type="Sprite2D" parent="SecondObstacle"]
+position = Vector2(0, 220)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_tyhon")
+
+[node name="SecondFrame" type="Sprite2D" parent="SecondObstacle"]
+position = Vector2(0, 220)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_fvdov")
+
+[node name="CollisionSecond" type="CollisionShape2D" parent="SecondObstacle"]
+position = Vector2(0, 219.49998)
+shape = SubResource("RectangleShape2D_snuee")
+
+[node name="ThirdObstacle" type="Area2D" parent="."]
+
+[node name="Third" type="Sprite2D" parent="ThirdObstacle"]
+position = Vector2(0, 356.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_tyhon")
+
+[node name="ThirdFrame" type="Sprite2D" parent="ThirdObstacle"]
+position = Vector2(0, 356.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_fvdov")
+
+[node name="CollisionThird" type="CollisionShape2D" parent="ThirdObstacle"]
+position = Vector2(0, 356.49994)
+shape = SubResource("RectangleShape2D_6pt3h")
+
+[node name="FourthObstacle" type="Area2D" parent="."]
+
+[node name="Fourth" type="Sprite2D" parent="FourthObstacle"]
+position = Vector2(0, 489)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_tyhon")
+
+[node name="FourthFrame" type="Sprite2D" parent="FourthObstacle"]
+position = Vector2(0, 489)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_fvdov")
+
+[node name="CollisionFourth" type="CollisionShape2D" parent="FourthObstacle"]
+position = Vector2(0, 507)
+shape = SubResource("RectangleShape2D_jdobg")
+
+[connection signal="body_entered" from="FirstObstacle" to="." method="_on_first_obstacle_body_entered"]
+[connection signal="body_entered" from="SecondObstacle" to="." method="_on_second_obstacle_body_entered"]
+[connection signal="body_entered" from="ThirdObstacle" to="." method="_on_third_obstacle_body_entered"]
+[connection signal="body_entered" from="FourthObstacle" to="." method="_on_fourth_obstacle_body_entered"]

@@ -1,0 +1,94 @@
+[gd_scene load_steps=7 format=3 uid="uid://crlwnr7v32y5s"]
+
+[ext_resource type="Script" uid="uid://de0rcv83ph31m" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dstuj6g4cxk2y" path="res://assets/background.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cw1xa7eptqm53" path="res://ball.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bbne1n3nuqrq4" path="res://obstacle.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://f4fl6o4odl2e" path="res://color_changer.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b6us2xqrd7rw0" path="res://limits.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_h2yge")
+obstacleScene = ExtResource("2_lquwl")
+colorChangeScene = ExtResource("3_7mycd")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Background1" type="Sprite2D" parent="Background"]
+position = Vector2(512, 288)
+texture = ExtResource("1_ig7tw")
+
+[node name="Background2" type="Sprite2D" parent="Background"]
+position = Vector2(1536, 288)
+texture = ExtResource("1_ig7tw")
+
+[node name="Ball" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="Limits" parent="." instance=ExtResource("4_1bvp3")]
+
+[node name="ObstacleTimer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="ScoreLabel" type="Label" parent="."]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_right = 35.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "Score: 0"
+
+[node name="GameOverUI" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="Background" type="ColorRect" parent="GameOverUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -60.0
+offset_right = 68.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -42.5
+offset_right = 43.5
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="GameOverUI/VBoxContainer"]
+layout_mode = 2
+text = "Game Over"
+
+[node name="GameOverScoreLabel" type="Label" parent="GameOverUI/VBoxContainer"]
+layout_mode = 2
+text = "Score: 0"
+
+[node name="RetryButton" type="Button" parent="GameOverUI/VBoxContainer"]
+layout_mode = 2
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="GameOverUI/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="timeout" from="ObstacleTimer" to="." method="_on_obstacle_timer_timeout"]
+[connection signal="button_up" from="GameOverUI/VBoxContainer/RetryButton" to="." method="_on_retry_button_button_up"]
+[connection signal="button_up" from="GameOverUI/VBoxContainer/QuitButton" to="." method="_on_quit_button_button_up"]

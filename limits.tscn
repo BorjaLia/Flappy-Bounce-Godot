@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6us2xqrd7rw0"]
+
+[ext_resource type="Script" uid="uid://do4po4pq51fjd" path="res://limits.gd" id="1_pwpnc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cq3p"]
+size = Vector2(1024, 576)
+
+[node name="Limits" type="Area2D"]
+script = ExtResource("1_pwpnc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(512, 288)
+shape = SubResource("RectangleShape2D_2cq3p")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

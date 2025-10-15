@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://blfa8rjqsn1k4"]
+
+[ext_resource type="Script" uid="uid://dphbgg3x5q3k3" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dstuj6g4cxk2y" path="res://assets/background.png" id="2_jix8l"]
+[ext_resource type="Texture2D" uid="uid://mfd2wa82dcee" path="res://assets/title.png" id="3_glbon"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Background1" type="Sprite2D" parent="Background"]
+position = Vector2(512, 288)
+texture = ExtResource("2_jix8l")
+
+[node name="Background2" type="Sprite2D" parent="Background"]
+position = Vector2(1536, 288)
+texture = ExtResource("2_jix8l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(511.99997, 200)
+texture = ExtResource("3_glbon")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.0
+offset_top = 2.0
+offset_right = 90.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Play
+"
+
+[node name="QuitButton2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="button_up" from="VBoxContainer/PlayButton" to="." method="_on_play_button_button_up"]
+[connection signal="button_up" from="VBoxContainer/QuitButton2" to="." method="_on_quit_button_2_button_up"]

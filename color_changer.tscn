@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://f4fl6o4odl2e"]
+
+[ext_resource type="Script" uid="uid://dn47r6h0u56qr" path="res://color_changer.gd" id="1_7camc"]
+[ext_resource type="Texture2D" uid="uid://q364f24ukadr" path="res://assets/block.png" id="2_pilfp"]
+[ext_resource type="Texture2D" uid="uid://mw8ailt1mq8i" path="res://assets/blockframe.png" id="3_f3j7w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kawq2"]
+size = Vector2(23, 571)
+
+[node name="ColorChanger" type="Node2D"]
+script = ExtResource("1_7camc")
+
+[node name="Area" type="Area2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Area"]
+position = Vector2(13, 281.52496)
+scale = Vector2(0.05, 0.4744465)
+texture = ExtResource("2_pilfp")
+
+[node name="SpriteFrame" type="Sprite2D" parent="Area"]
+position = Vector2(13, 285.52496)
+scale = Vector2(0.05, 0.48214626)
+texture = ExtResource("3_f3j7w")
+
+[node name="Collision" type="CollisionShape2D" parent="Area"]
+position = Vector2(11.5, 290.5)
+shape = SubResource("RectangleShape2D_kawq2")
+
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
